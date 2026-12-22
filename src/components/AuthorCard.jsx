@@ -22,26 +22,37 @@ export default function AuthorCard({ onClose }) {
         aria-modal="true"
         aria-labelledby="author-name"
         onClick={(e) => e.stopPropagation()}
-        className="glass-strong w-full max-w-md rounded-3xl p-7 outline-none"
+        className="glass-strong max-h-[92vh] w-full max-w-md overflow-y-auto rounded-3xl p-5 outline-none sm:p-6"
       >
-        <div className="flex items-start justify-between gap-4">
-          <div className="flex items-center gap-4">
-            <span className="relative grid h-14 w-14 shrink-0 place-items-center rounded-full">
-              <span className="absolute inset-0 rounded-full blur-[8px]" style={{ background: "conic-gradient(#22d3ee, #a78bfa, #34d399, #22d3ee)" }} />
-              <span className="absolute inset-[3px] rounded-full bg-[#050508]" />
-              <span className="relative text-lg font-semibold">{SITE.author.name.charAt(0)}</span>
-            </span>
-            <div>
-              <h2 id="author-name" className="text-xl font-semibold text-white">
-                {SITE.author.name}
-              </h2>
-              <p className="text-sm text-white/55">{SITE.author.role}</p>
-            </div>
+        <div className="relative">
+          <div
+            className="overflow-hidden rounded-2xl p-[2px]"
+            style={{ background: "linear-gradient(135deg, #22d3ee, #a78bfa 50%, #34d399)" }}
+          >
+            <picture>
+              <source srcSet="./author.webp" type="image/webp" />
+              <img
+                src="./author.jpg"
+                alt={`Portrait of ${SITE.author.name}`}
+                width="588"
+                height="876"
+                className="block aspect-[4/5] max-h-[46vh] w-full rounded-[14px] object-cover object-top"
+              />
+            </picture>
           </div>
-          <button type="button" onClick={onClose} aria-label="Close" className="rounded-full p-2 text-white/60 hover:text-white">
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close"
+            className="absolute top-3 right-3 z-10 grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-black/65 text-white shadow-lg backdrop-blur hover:bg-black/80"
+          >
             ✕
           </button>
         </div>
+        <h2 id="author-name" className="mt-5 text-xl font-semibold text-white">
+          {SITE.author.name}
+        </h2>
+        <p className="text-sm text-white/55">{SITE.author.role}</p>
         <p className="mt-5 leading-relaxed text-white/75">{SITE.author.bio}</p>
         <p className="mt-3 text-sm text-white/45">📍 {SITE.author.location}</p>
         <div className="mt-6 flex flex-wrap gap-2">

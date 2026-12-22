@@ -5,6 +5,7 @@ import Reader from "./components/Reader.jsx";
 import AskBar from "./components/AskBar.jsx";
 import HUD from "./components/HUD.jsx";
 import AuthorCard from "./components/AuthorCard.jsx";
+import AuthorIntro from "./components/AuthorIntro.jsx";
 import { POSTS } from "./data/posts.js";
 import { SITE } from "./config.js";
 import { detectTier, saveTier } from "./lib/perf.js";
@@ -129,10 +130,8 @@ export default function App() {
         />
 
         <main className="relative h-full w-full">
-          <div className="pointer-events-none absolute top-24 left-1/2 z-10 w-[min(90vw,560px)] -translate-x-1/2 text-center sm:top-28">
-            <h1 className="sr-only">{SITE.name}</h1>
-            <p className="text-xs tracking-[0.22em] text-white/45 uppercase sm:text-[13px]">{SITE.tagline}</p>
-          </div>
+          <h1 className="sr-only">{SITE.name}</h1>
+          <AuthorIntro onOpen={() => setAuthor(true)} />
           <Carousel posts={POSTS} active={active} onChange={goTo} onOpen={openPost} onProgress={onProgress} disabled={overlay} />
         </main>
 

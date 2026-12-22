@@ -168,7 +168,7 @@ export default function Carousel({ posts, active, onChange, onOpen, onProgress, 
               aria-roledescription="slide"
               aria-label={`${i + 1} of ${posts.length}: ${post.title}`}
               aria-hidden={!isActive}
-              className="glass-card absolute left-1/2 top-[calc(50%-28px)] w-[min(84vw,440px)] rounded-[28px] p-6 sm:p-8"
+              className="glass-card absolute left-1/2 top-[calc(50%-28px)] [@media(max-height:720px)]:top-[calc(50%+16px)] w-[min(84vw,440px)] rounded-[28px] p-6 sm:p-8 [@media(max-height:720px)]:p-5"
               style={{ "--card-accent": post.accentHex, willChange: "transform, opacity" }}
               onClick={() => !isActive && onChange(i)}
             >
@@ -187,12 +187,12 @@ export default function Carousel({ posts, active, onChange, onOpen, onProgress, 
                 </span>
               </div>
 
-              <h2 className="mt-7 text-[1.7rem] leading-[1.15] font-semibold tracking-tight text-white sm:text-[2rem]">
+              <h2 className="mt-7 text-[1.7rem] leading-[1.15] font-semibold tracking-tight text-white sm:text-[2rem] [@media(max-height:720px)]:mt-4 [@media(max-height:720px)]:text-[1.4rem]">
                 {post.title}
               </h2>
-              <p className="mt-4 line-clamp-3 text-[0.95rem] leading-relaxed text-white/75">{post.excerpt}</p>
+              <p className="mt-4 line-clamp-3 text-[0.95rem] leading-relaxed text-white/75 [@media(max-height:720px)]:hidden">{post.excerpt}</p>
 
-              <div className="mt-6 flex items-center gap-3 text-xs text-white/55">
+              <div className="mt-6 flex items-center gap-3 text-xs text-white/55 [@media(max-height:720px)]:mt-3">
                 <span>{readTime(post)} min read</span>
                 <span aria-hidden="true">·</span>
                 <time dateTime={post.date}>{fmtDate(post.date)}</time>
@@ -206,7 +206,7 @@ export default function Carousel({ posts, active, onChange, onOpen, onProgress, 
                   const r = e.currentTarget.getBoundingClientRect();
                   onOpen(i, { x: r.left + r.width / 2, y: r.top + r.height / 2 });
                 }}
-                className="group relative mt-7 inline-flex w-full items-center justify-between overflow-hidden rounded-2xl border px-5 py-4 text-sm font-semibold tracking-wide text-white transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 sm:w-auto sm:gap-6"
+                className="group relative mt-7 [@media(max-height:720px)]:mt-4 [@media(max-height:720px)]:py-3 inline-flex w-full items-center justify-between overflow-hidden rounded-2xl border px-5 py-4 text-sm font-semibold tracking-wide text-white transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 sm:w-auto sm:gap-6"
                 style={{
                   borderColor: `${post.accentHex}66`,
                   background: `linear-gradient(120deg, ${post.accentHex}2e, transparent 70%)`,
