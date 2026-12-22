@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { ask, buildIndex, SUGGESTIONS } from "../lib/ask.js";
 
 /**
- * Floating "Ask my blog" command bar. Typing glides the carousel to the best
+ * Floating "Ask Clous" command bar. Typing glides the carousel to the best
  * match; Enter confirms. Press "/" or Ctrl/⌘+K anywhere to focus it.
  */
 export default function AskBar({ posts, onGoTo, onOpen, onAuthor, hidden }) {
@@ -118,7 +118,7 @@ export default function AskBar({ posts, onGoTo, onOpen, onAuthor, hidden }) {
             </svg>
           </span>
           <label htmlFor="ask" className="sr-only">
-            Ask my blog
+            Ask Clous
           </label>
           <input
             id="ask"
@@ -127,7 +127,7 @@ export default function AskBar({ posts, onGoTo, onOpen, onAuthor, hidden }) {
             onChange={onChange}
             onFocus={() => setFocused(true)}
             onBlur={() => setFocused(false)}
-            placeholder="Ask my blog… e.g. “AI automation”"
+            placeholder="Ask Clous… e.g. “AI automation”"
             autoComplete="off"
             enterKeyHint="search"
             className="min-w-0 flex-1 bg-transparent py-2.5 text-[16px] text-white placeholder:text-white/40 focus:outline-none"
@@ -135,7 +135,7 @@ export default function AskBar({ posts, onGoTo, onOpen, onAuthor, hidden }) {
           <kbd className="hidden rounded-md border border-white/15 px-1.5 py-0.5 text-[11px] text-white/45 sm:block">/</kbd>
           <button
             type="submit"
-            aria-label="Ask"
+            aria-label="Ask Clous"
             className="grid h-10 w-10 shrink-0 place-items-center rounded-xl text-[#050508] transition hover:brightness-110"
             style={{ background: "linear-gradient(135deg, #22d3ee, #a78bfa 55%, #34d399)" }}
           >

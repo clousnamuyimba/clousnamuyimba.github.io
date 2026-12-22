@@ -2,7 +2,7 @@
 
 A dark-mode, GPU-accelerated personal blog and portfolio. Articles float in a
 spatial carousel over a liquid WebGL backdrop, open in a distraction-free reader,
-and can be found by typing a question into the "Ask my blog" bar.
+and can be found by typing a question into the "Ask Clous" bar.
 
 Built with **React**, **Tailwind CSS** and **OGL** (a tiny WebGL library) with
 hand-written GLSL shaders.
@@ -24,7 +24,7 @@ Copy an existing post object to the **top** of the `POSTS` list and change it:
   accentHex: "#22d3ee",              // the same colour for the interface
   excerpt: "One or two sentences shown on the card.",
   tags: ["ai", "ideas"],
-  keywords: ["words", "people", "might", "type"],   // helps "Ask my blog" find it
+  keywords: ["words", "people", "might", "type"],   // helps "Ask Clous" find it
   blocks: [
     { type: "p", text: "A paragraph." },
     { type: "h2", text: "A heading" },
@@ -65,7 +65,7 @@ src/
   gl/engine.js         OGL renderer, pointer physics, FPS watchdog
   fx/ribbons.js        neon cursor / touch ribbons
   lib/perf.js          Adaptive Performance Engine
-  lib/ask.js           "Ask my blog" matcher (runs in the browser, no server)
+  lib/ask.js           "Ask Clous" matcher (runs in the browser, no server)
   components/          Carousel, Reader, AskBar, HUD, AuthorCard, Backdrop
 ```
 

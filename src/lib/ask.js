@@ -1,5 +1,5 @@
 /**
- * "Ask my blog" — an on-device navigator.
+ * "Ask Clous" — an on-device navigator.
  *
  * Turns a typed question into either:
  *   { kind: "author" }                     → show the author card

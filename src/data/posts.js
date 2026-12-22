@@ -2,7 +2,7 @@
  * Blog posts. Add a new object to the top of POSTS to publish.
  *
  * Block types: p, h2, list, quote, prompt (copyable AI prompt), code (copyable snippet).
- * `keywords` feed the "Ask my blog" navigator; add words people might type.
+ * `keywords` feed the "Ask Clous" navigator; add words people might type.
  */
 
 export const POSTS = [
