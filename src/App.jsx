@@ -4,22 +4,36 @@ import Carousel from "./components/Carousel.jsx";
 import Reader from "./components/Reader.jsx";
 import AskBar from "./components/AskBar.jsx";
 import HUD from "./components/HUD.jsx";
-import AuthorCard from "./components/AuthorCard.jsx";
-import AuthorIntro from "./components/AuthorIntro.jsx";
+import Home from "./pages/Home.jsx";
+import About from "./pages/About.jsx";
+import Album from "./pages/Album.jsx";
+import Contact from "./pages/Contact.jsx";
 import { POSTS } from "./data/posts.js";
 import { SITE } from "./config.js";
 import { detectTier, saveTier } from "./lib/perf.js";
 
 const initialTier = detectTier();
+const ROUTES = ["home", "blog", "about", "album", "contact"];
+const TITLES = {
+  home: `${SITE.name} — ${SITE.author.role}`,
+  blog: `Blog — ${SITE.name}`,
+  about: `About me — ${SITE.name}`,
+  album: `Album — ${SITE.name}`,
+  contact: `Contact — ${SITE.name}`,
+};
 
-/** "#/post/<slug>" opens an article, "#/about" opens the author card. */
+/**
+ * Hash routes: #/ (home), #/blog, #/about, #/album, #/contact, #/post/<slug>.
+ * Hash routing works on any static host, including GitHub Pages, with no server setup.
+ */
 function parseHash() {
-  const h = location.hash;
-  const m = h.match(/^#\/post\/([\w-]+)/);
-  return {
-    post: m ? POSTS.findIndex((p) => p.slug === m[1]) : -1,
-    about: h === "#/about",
-  };
+  const h = location.hash.replace(/^#\/?/, "");
+  const post = h.match(/^post\/([\w-]+)/);
+  if (post) {
+    const i = POSTS.findIndex((p) => p.slug === post[1]);
+    if (i >= 0) return { route: "blog", post: i };
+  }
+  return { route: ROUTES.includes(h) ? h : "home", post: -1 };
 }
 
 export default function App() {
@@ -27,9 +41,9 @@ export default function App() {
   const [tierReasons, setTierReasons] = useState(initialTier.reasons.join(", "));
   const [tierLocked, setTierLocked] = useState(Boolean(initialTier.locked));
   const start = parseHash();
+  const [route, setRoute] = useState(start.route);
   const [active, setActive] = useState(Math.max(0, start.post));
   const [reader, setReader] = useState(start.post >= 0 ? { index: start.post, origin: null } : null);
-  const [author, setAuthor] = useState(start.about);
   const engineRef = useRef(null);
   const pushed = useRef(false);
 
@@ -37,22 +51,23 @@ export default function App() {
   useEffect(() => {
     const post = POSTS[active];
     document.documentElement.style.setProperty("--accent", post.accentHex);
-    engineRef.current?.setAccent(post.accent);
     engineRef.current?.pulse(0.55);
   }, [active]);
 
-  /* Dim the scene behind the reader and author card */
+  /* Page changes: liquid pulse, dim the scene behind text-heavy pages */
   useEffect(() => {
-    engineRef.current?.setDim(reader || author ? 1 : 0);
-    document.title = reader
-      ? `${POSTS[reader.index].title} — ${SITE.name}`
-      : `${SITE.name} — AI systems, emerging-market tech and the future of learning`;
-  }, [reader, author]);
+    engineRef.current?.pulse(0.9);
+  }, [route]);
+  const dimLevel = reader ? 1 : route === "home" ? 0.75 : route === "blog" ? 0 : 0.5;
+  useEffect(() => {
+    document.title = reader ? `${POSTS[reader.index].title} — ${SITE.name}` : TITLES[route];
+  }, [reader, route]);
 
   /* Browser back/forward */
   useEffect(() => {
     function onPop() {
       const r = parseHash();
+      setRoute(r.route);
       if (r.post >= 0) {
         setActive(r.post);
         setReader((cur) => (cur && cur.index === r.post ? cur : { index: r.post, origin: null }));
@@ -60,16 +75,23 @@ export default function App() {
         pushed.current = false;
         setReader(null);
       }
-      setAuthor(r.about);
     }
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
   }, []);
 
-  const onProgress = useCallback((p) => engineRef.current?.setScroll(p), []);
-  const goTo = useCallback((i) => setActive(i), []);
+  const go = useCallback((next) => {
+    setReader(null);
+    setRoute(next);
+    const hash = next === "home" ? "#/" : `#/${next}`;
+    if (location.hash !== hash) history.pushState(null, "", hash);
+  }, []);
 
-  const openPost = useCallback((i, origin) => {
+  const onProgress = useCallback((p) => engineRef.current?.setScroll(p), []);
+  const glideTo = useCallback((i) => setActive(i), []);
+
+  const openPost = useCallback((i, origin = null) => {
+    setRoute("blog");
     setActive(i);
     engineRef.current?.pulse(1);
     setReader({ index: i, origin });
@@ -86,7 +108,7 @@ export default function App() {
       pushed.current = false;
       history.back();
     } else {
-      history.replaceState(null, "", location.pathname + location.search);
+      history.replaceState(null, "", "#/blog");
     }
   }, []);
 
@@ -111,31 +133,37 @@ export default function App() {
     setTierReasons("your choice");
   }
 
-  const overlay = Boolean(reader || author);
   const readerPost = reader ? POSTS[reader.index] : null;
+  const scrollPage = route === "about" || route === "album" || route === "contact";
 
   return (
     <>
-      <Backdrop tier={tier} locked={tierLocked} engineRef={engineRef} dim={overlay} onDowngrade={onDowngrade} />
+      <Backdrop tier={tier} locked={tierLocked} engineRef={engineRef} dim={Boolean(reader)} dimLevel={dimLevel} accent={POSTS[active].accent} onDowngrade={onDowngrade} />
 
-      <div inert={overlay ? true : undefined} className="fixed inset-0">
-        <HUD
-          active={active}
-          total={POSTS.length}
-          tier={tier}
-          tierReasons={tierReasons}
-          onToggleTier={toggleTier}
-          onAuthor={() => setAuthor(true)}
-          onHome={() => setActive(0)}
-        />
+      <div inert={reader ? true : undefined}>
+        <HUD route={route} go={go} active={active} total={POSTS.length} tier={tier} tierReasons={tierReasons} onToggleTier={toggleTier} />
 
-        <main className="relative h-full w-full">
-          <h1 className="sr-only">{SITE.name}</h1>
-          <AuthorIntro onOpen={() => setAuthor(true)} />
-          <Carousel posts={POSTS} active={active} onChange={goTo} onOpen={openPost} onProgress={onProgress} disabled={overlay} />
-        </main>
+        {route === "home" && (
+          <div key="home" className="page-in fixed inset-0">
+            <Home go={go} openPost={openPost} />
+          </div>
+        )}
 
-        <AskBar posts={POSTS} onGoTo={goTo} onOpen={(i) => openPost(i, null)} onAuthor={() => setAuthor(true)} hidden={overlay} />
+        {route === "blog" && (
+          <div key="blog" className="page-in fixed inset-0">
+            <h1 className="sr-only">Blog</h1>
+            <Carousel posts={POSTS} active={active} onChange={glideTo} onOpen={openPost} onProgress={onProgress} disabled={Boolean(reader)} />
+            <AskBar posts={POSTS} onGoTo={glideTo} onOpen={(i) => openPost(i)} onAuthor={() => go("about")} hidden={Boolean(reader)} />
+          </div>
+        )}
+
+        {scrollPage && (
+          <main key={route} className="page-in reader-scroll fixed inset-0 overflow-y-auto pt-28 pb-24 sm:pt-32">
+            {route === "about" && <About go={go} openPost={openPost} />}
+            {route === "album" && <Album />}
+            {route === "contact" && <Contact />}
+          </main>
+        )}
       </div>
 
       {readerPost && (
@@ -148,7 +176,6 @@ export default function App() {
           onNext={nextPost}
         />
       )}
-      {author && <AuthorCard onClose={() => setAuthor(false)} />}
     </>
   );
 }

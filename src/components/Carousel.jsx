@@ -168,7 +168,7 @@ export default function Carousel({ posts, active, onChange, onOpen, onProgress, 
               aria-roledescription="slide"
               aria-label={`${i + 1} of ${posts.length}: ${post.title}`}
               aria-hidden={!isActive}
-              className="glass-card absolute left-1/2 top-[calc(50%-28px)] [@media(max-height:720px)]:top-[calc(50%+16px)] w-[min(84vw,440px)] rounded-[28px] p-6 sm:p-8 [@media(max-height:720px)]:p-5"
+              className="glass-card absolute left-1/2 top-[calc(50%-36px)] [@media(max-height:720px)]:top-[calc(50%-12px)] w-[min(84vw,440px)] rounded-[28px] p-6 sm:p-8 [@media(max-height:720px)]:p-5"
               style={{ "--card-accent": post.accentHex, willChange: "transform, opacity" }}
               onClick={() => !isActive && onChange(i)}
             >

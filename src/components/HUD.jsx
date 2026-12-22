@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { SITE } from "../config.js";
 
 const ICONS = {
@@ -11,14 +12,34 @@ const WHATSAPP_ICON = (
 );
 
 const TIER_LABEL = { high: "GPU", medium: "GPU·M", low: "LITE" };
+export const PAGES = [
+  ["home", "Home"],
+  ["blog", "Blog"],
+  ["about", "About me"],
+  ["album", "Album"],
+  ["contact", "Contact"],
+];
 
-/** Persistent heads-up display: brand mark, socials, WhatsApp and render mode. */
-export default function HUD({ active, total, tier, tierReasons, onToggleTier, onAuthor, onHome }) {
+/** Persistent heads-up display: brand mark, page links, socials, WhatsApp and render mode. */
+export default function HUD({ route, go, active, total, tier, tierReasons, onToggleTier }) {
+  const [menu, setMenu] = useState(false);
   const socials = Object.entries(SITE.socials).filter(([, url]) => url);
+  const nav = (id) => {
+    setMenu(false);
+    go(id);
+  };
+
+  useEffect(() => {
+    if (!menu) return;
+    const onKey = (e) => e.key === "Escape" && setMenu(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menu]);
+
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-30 flex items-center justify-between gap-3 px-4 pt-[max(env(safe-area-inset-top),14px)] sm:px-7 sm:pt-6">
-        <button type="button" onClick={onHome} className="group flex items-center gap-2.5" aria-label={`${SITE.name} home`}>
+      <header className="fixed inset-x-0 top-0 z-40 flex items-center justify-between gap-3 px-4 pt-[max(env(safe-area-inset-top),14px)] sm:px-7 sm:pt-6">
+        <button type="button" onClick={() => nav("home")} className="group flex items-center gap-2.5" aria-label={`${SITE.name} home`}>
           <span className="relative grid h-9 w-9 place-items-center rounded-full">
             <span className="absolute inset-0 rounded-full opacity-90 blur-[6px]" style={{ background: "conic-gradient(#22d3ee, #a78bfa, #34d399, #22d3ee)" }} />
             <span className="absolute inset-[3px] rounded-full bg-[#050508]" />
@@ -27,19 +48,23 @@ export default function HUD({ active, total, tier, tierReasons, onToggleTier, on
           <span className="text-[13px] font-semibold tracking-[0.42em] text-white uppercase">{SITE.name}</span>
         </button>
 
-        <nav className="flex items-center gap-1.5 sm:gap-2" aria-label="Site">
-          <button type="button" onClick={onAuthor} className="hidden rounded-full px-3 py-2 text-xs tracking-[0.14em] text-white/60 uppercase transition hover:text-white sm:block">
-            About
-          </button>
-          {socials.map(([name, url]) => (
-            <a
-              key={name}
-              href={url}
-              target="_blank"
-              rel="me noopener noreferrer"
-              aria-label={name}
-              className="hidden h-9 w-9 place-items-center rounded-full text-white/60 transition hover:text-white sm:grid"
+        <nav className="glass hidden items-center gap-1 rounded-full p-1 lg:flex" aria-label="Pages">
+          {PAGES.map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              onClick={() => nav(id)}
+              aria-current={route === id ? "page" : undefined}
+              className={`rounded-full px-4 py-2 text-[13px] transition ${route === id ? "bg-white text-[#050508]" : "text-white/70 hover:text-white"}`}
             >
+              {label}
+            </button>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-1.5 sm:gap-2">
+          {socials.map(([name, url]) => (
+            <a key={name} href={url} target="_blank" rel="me noopener noreferrer" aria-label={name} className="hidden h-9 w-9 place-items-center rounded-full text-white/60 transition hover:text-white xl:grid">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 {ICONS[name]}
               </svg>
@@ -50,7 +75,7 @@ export default function HUD({ active, total, tier, tierReasons, onToggleTier, on
             onClick={onToggleTier}
             title={`Render mode: ${tier}. ${tierReasons}. Click to switch.`}
             aria-label={`Render mode ${TIER_LABEL[tier]}. Switch to ${tier === "low" ? "full GPU" : "lite"} mode`}
-            className="glass rounded-full px-3 py-2 font-mono text-[10px] tracking-[0.15em] text-white/70 transition hover:text-white"
+            className="glass hidden rounded-full px-3 py-2 font-mono text-[10px] tracking-[0.15em] text-white/70 transition hover:text-white sm:block"
           >
             <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full align-middle" style={{ background: tier === "low" ? "#fbbf24" : "#34d399" }} />
             {TIER_LABEL[tier]}
@@ -59,7 +84,7 @@ export default function HUD({ active, total, tier, tierReasons, onToggleTier, on
             href={SITE.whatsapp}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-400/10 px-3.5 py-2 text-xs font-semibold text-emerald-200 transition hover:bg-emerald-400/20"
+            className="inline-flex h-10 items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-400/10 px-3.5 text-xs font-semibold text-emerald-200 transition hover:bg-emerald-400/20"
           >
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               {WHATSAPP_ICON}
@@ -67,20 +92,61 @@ export default function HUD({ active, total, tier, tierReasons, onToggleTier, on
             <span className="hidden sm:inline">WhatsApp</span>
             <span className="sr-only sm:hidden">Chat on WhatsApp</span>
           </a>
-        </nav>
+          <button
+            type="button"
+            onClick={() => setMenu(true)}
+            className="glass grid h-10 w-10 place-items-center rounded-full text-white lg:hidden"
+            aria-label="Open menu"
+            aria-expanded={menu}
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h10" />
+            </svg>
+          </button>
+        </div>
       </header>
 
-      {/* Bottom-left index readout (desktop) */}
-      <div className="pointer-events-none fixed bottom-7 left-7 z-20 hidden items-center gap-3 font-mono text-[11px] tracking-[0.2em] text-white/45 lg:flex" aria-hidden="true">
-        <span className="text-white/80">{String(active + 1).padStart(2, "0")}</span>
-        <span className="h-px w-16 bg-white/15">
-          <span className="block h-px bg-white/70 transition-all duration-700" style={{ width: `${((active + 1) / total) * 100}%` }} />
-        </span>
-        <span>{String(total).padStart(2, "0")}</span>
-      </div>
-      <div className="pointer-events-none fixed right-7 bottom-7 z-20 hidden font-mono text-[10px] tracking-[0.2em] text-white/35 uppercase lg:block" aria-hidden="true">
-        Drag · Scroll · ← →
-      </div>
+      {menu && (
+        <div className="fixed inset-0 z-[60] flex flex-col bg-[#050508]/92 px-6 pt-[max(env(safe-area-inset-top),16px)] backdrop-blur-xl lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
+          <div className="flex justify-end">
+            <button type="button" onClick={() => setMenu(false)} className="grid h-11 w-11 place-items-center rounded-full border border-white/20 bg-black/60 text-white" aria-label="Close menu" autoFocus>
+              ✕
+            </button>
+          </div>
+          <nav className="mt-6 flex flex-col gap-1" aria-label="Pages">
+            {PAGES.map(([id, label], n) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => nav(id)}
+                aria-current={route === id ? "page" : undefined}
+                className="flex items-baseline gap-4 border-b border-white/10 py-4 text-left text-3xl font-semibold text-white"
+              >
+                <span className="font-mono text-xs text-white/35">{String(n + 1).padStart(2, "0")}</span>
+                <span className={route === id ? "" : "text-white/75"}>{label}</span>
+              </button>
+            ))}
+          </nav>
+          <button type="button" onClick={onToggleTier} className="mt-8 self-start font-mono text-xs tracking-[0.15em] text-white/50">
+            Render mode: {TIER_LABEL[tier]} (tap to switch)
+          </button>
+        </div>
+      )}
+
+      {route === "blog" && (
+        <>
+          <div className="pointer-events-none fixed bottom-7 left-7 z-20 hidden items-center gap-3 font-mono text-[11px] tracking-[0.2em] text-white/45 lg:flex" aria-hidden="true">
+            <span className="text-white/80">{String(active + 1).padStart(2, "0")}</span>
+            <span className="h-px w-16 bg-white/15">
+              <span className="block h-px bg-white/70 transition-all duration-700" style={{ width: `${((active + 1) / total) * 100}%` }} />
+            </span>
+            <span>{String(total).padStart(2, "0")}</span>
+          </div>
+          <div className="pointer-events-none fixed right-7 bottom-7 z-20 hidden font-mono text-[10px] tracking-[0.2em] text-white/35 uppercase lg:block" aria-hidden="true">
+            Drag · Scroll · ← →
+          </div>
+        </>
+      )}
     </>
   );
 }
