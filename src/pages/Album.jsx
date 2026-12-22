@@ -99,10 +99,11 @@ function Lightbox({ items, index, onClose, onStep }) {
 
 function Tile({ item, onOpen }) {
   return (
-    <li className="mb-3 break-inside-avoid sm:mb-4">
+    <li data-reveal className="mb-3 break-inside-avoid sm:mb-4">
       <button
         type="button"
         onClick={onOpen}
+        data-tilt
         className="group block w-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] text-left transition hover:border-white/25"
         aria-label={`Open ${item.type === "video" ? "video" : "photo"}: ${item.caption}`}
       >

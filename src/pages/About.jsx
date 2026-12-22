@@ -16,7 +16,7 @@ export default function About({ go, openPost }) {
     <div className="mx-auto max-w-5xl px-5 sm:px-8">
       {/* Intro */}
       <section className="grid items-center gap-8 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:gap-12">
-        <div className="mx-auto w-full max-w-[340px] rounded-[26px] p-[2px]" style={{ background: "linear-gradient(135deg, #22d3ee, #a78bfa 50%, #34d399)" }}>
+        <div data-tilt className="mx-auto w-full max-w-[340px] rounded-[26px] p-[2px]" style={{ background: "linear-gradient(135deg, #22d3ee, #a78bfa 50%, #34d399)" }}>
           <picture>
             <source srcSet="./portrait.webp" type="image/webp" />
             <img src="./portrait.jpg" alt={`Portrait of ${author.name}`} width="681" height="979" className="block aspect-[4/5] w-full rounded-[24px] object-cover object-top" />
@@ -57,10 +57,10 @@ export default function About({ go, openPost }) {
 
       {/* Roles */}
       <section className="mt-20" aria-labelledby="roles-title">
-        <h2 id="roles-title" className="text-2xl font-semibold text-white sm:text-3xl">What I do</h2>
+        <h2 id="roles-title" data-reveal className="text-2xl font-semibold text-white sm:text-3xl">What I do</h2>
         <div className="mt-6 grid items-start gap-4 md:grid-cols-3">
           {author.roles.map((r) => (
-            <article key={r.title + r.org} className="glass-card rounded-3xl p-6">
+            <article key={r.title + r.org} data-reveal className="glass-card rounded-3xl p-6">
               <h3 className="text-lg font-semibold text-white">{r.title}</h3>
               <p className="mt-1 text-sm font-medium text-[#5eead4]">{r.org}</p>
               {r.text && <p className="mt-3 text-[0.95rem] leading-relaxed text-white/70">{r.text}</p>}
@@ -72,13 +72,13 @@ export default function About({ go, openPost }) {
 
       {/* Education + media */}
       <section className="mt-16 grid gap-4 md:grid-cols-2">
-        <div className="glass rounded-3xl p-6">
+        <div data-reveal className="glass rounded-3xl p-6">
           <h2 className="text-xs font-medium tracking-[0.2em] text-white/50 uppercase">Education</h2>
           <p className="mt-3 text-xl font-semibold text-white">{author.education}</p>
           <p className="mt-1 text-white/70">{author.scholarship}</p>
         </div>
         {author.media.map((m) => (
-          <div key={m.outlet + m.show} className="glass rounded-3xl p-6">
+          <div key={m.outlet + m.show} data-reveal className="glass rounded-3xl p-6">
             <h2 className="text-xs font-medium tracking-[0.2em] text-white/50 uppercase">In the media</h2>
             <p className="mt-3 text-xl font-semibold text-white">
               {m.outlet} <span className="text-[#5eead4]">{m.show}</span>
@@ -91,13 +91,13 @@ export default function About({ go, openPost }) {
 
       {/* Topics I write about */}
       <section className="mt-20" aria-labelledby="focus-title">
-        <h2 id="focus-title" className="text-2xl font-semibold text-white sm:text-3xl">What I write about</h2>
+        <h2 id="focus-title" data-reveal className="text-2xl font-semibold text-white sm:text-3xl">What I write about</h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           {about.focus.map((f) => {
             const i = POSTS.findIndex((p) => p.slug === f.post);
             const post = POSTS[i];
             return (
-              <article key={f.title} className="glass-card rounded-3xl p-6">
+              <article key={f.title} data-reveal className="glass-card rounded-3xl p-6">
                 <span className="block h-1 w-10 rounded-full" style={{ background: post?.accentHex || "#22d3ee" }} />
                 <h3 className="mt-4 text-lg font-semibold text-white">{f.title}</h3>
                 <p className="mt-2 text-[0.95rem] leading-relaxed text-white/65">{f.text}</p>
@@ -115,10 +115,10 @@ export default function About({ go, openPost }) {
       {/* Links */}
       {socials.length > 0 && (
         <section className="mt-20" aria-labelledby="links-title">
-          <h2 id="links-title" className="text-2xl font-semibold text-white sm:text-3xl">Find me online</h2>
+          <h2 id="links-title" data-reveal className="text-2xl font-semibold text-white sm:text-3xl">Find me online</h2>
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
             {socials.map(([name, url]) => (
-              <a key={name} href={url} target="_blank" rel="me noopener noreferrer" className="glass group flex items-center justify-between gap-4 rounded-2xl p-5 transition hover:bg-white/10">
+              <a key={name} href={url} target="_blank" rel="me noopener noreferrer" data-reveal className="glass group flex items-center justify-between gap-4 rounded-2xl p-5 transition hover:bg-white/10">
                 <span className="min-w-0">
                   <span className="block text-xs tracking-[0.2em] text-white/45 uppercase">{LINK_LABEL[name] || name}</span>
                   <span className="mt-1 block truncate text-white">{handle(url)}</span>

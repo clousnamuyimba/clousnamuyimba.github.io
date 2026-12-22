@@ -11,6 +11,7 @@ import Contact from "./pages/Contact.jsx";
 import { POSTS } from "./data/posts.js";
 import { SITE } from "./config.js";
 import { detectTier, saveTier } from "./lib/perf.js";
+import { createInteractions, revealOnScroll } from "./fx/interact.js";
 
 const initialTier = detectTier();
 const ROUTES = ["home", "blog", "about", "album", "contact"];
@@ -46,6 +47,39 @@ export default function App() {
   const [reader, setReader] = useState(start.post >= 0 ? { index: start.post, origin: null } : null);
   const engineRef = useRef(null);
   const pushed = useRef(false);
+  const scroller = useRef(null);
+  const [wipe, setWipe] = useState(0);
+  const firstRoute = useRef(true);
+
+  /* Custom cursor, magnetic buttons and 3D tilt (all render tiers) */
+  useEffect(() => {
+    const fx = createInteractions();
+    return () => fx.destroy();
+  }, []);
+
+  /* Liquid colour wipe between pages (not on first load) */
+  useEffect(() => {
+    if (firstRoute.current) {
+      firstRoute.current = false;
+      return;
+    }
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    setWipe((n) => n + 1);
+    const t = setTimeout(() => setWipe(0), 1100);
+    return () => clearTimeout(t);
+  }, [route]);
+
+  /* Sections glide in as they scroll into view */
+  const cleanupReveal = useRef(null);
+  useEffect(() => {
+    const id = requestAnimationFrame(() => {
+      cleanupReveal.current = revealOnScroll(scroller.current);
+    });
+    return () => {
+      cancelAnimationFrame(id);
+      cleanupReveal.current?.();
+    };
+  }, [route]);
 
   /* Accent colour + liquid pulse whenever the active post changes */
   useEffect(() => {
@@ -161,7 +195,7 @@ export default function App() {
           <>
           {/* Fade under the menu so scrolled text never collides with it */}
           <div className="pointer-events-none fixed inset-x-0 top-0 z-30 h-28 bg-gradient-to-b from-[#050508] from-55% to-transparent sm:h-32" aria-hidden="true" />
-          <main key={route} className="page-in reader-scroll fixed inset-0 overflow-y-auto pt-28 pb-24 sm:pt-32">
+          <main key={route} ref={scroller} className="page-in reader-scroll fixed inset-0 overflow-y-auto pt-28 pb-24 sm:pt-32">
             {route === "about" && <About go={go} openPost={openPost} />}
             {route === "album" && <Album />}
             {route === "contact" && <Contact />}
@@ -169,6 +203,8 @@ export default function App() {
           </>
         )}
       </div>
+
+      {wipe > 0 && <div key={wipe} className="page-wipe" aria-hidden="true" />}
 
       {readerPost && (
         <Reader

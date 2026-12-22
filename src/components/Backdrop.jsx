@@ -55,12 +55,17 @@ export default function Backdrop({ tier, locked, engineRef, dim, dimLevel = 0, a
 
   if (!useGl) {
     return (
+      <>
+      <LiteRibbons dim={dim} />
       <div className="lite-bg" aria-hidden="true" style={{ opacity: 1 - dimLevel * 0.65 }}>
         <div className="lite-blob cyan" />
         <div className="lite-blob violet" />
         <div className="lite-blob emerald" />
         <div className="lite-orb" />
+        <div className="lite-stars near" />
+        <div className="lite-stars far" />
       </div>
+      </>
     );
   }
 
@@ -74,5 +79,31 @@ export default function Backdrop({ tier, locked, engineRef, dim, dimLevel = 0, a
         aria-hidden="true"
       />
     </>
+  );
+}
+
+/** Neon cursor trails for LITE mode: a cheap 2D canvas, mouse/pen only, never on data saver. */
+function LiteRibbons({ dim }) {
+  const canvas = useRef(null);
+  useEffect(() => {
+    const conn = navigator.connection;
+    if (!matchMedia("(pointer: fine)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches || conn?.saveData) return;
+    let ribbons;
+    let cancelled = false;
+    import("../fx/ribbons.js").then(({ createRibbons }) => {
+      if (!cancelled && canvas.current) ribbons = createRibbons(canvas.current);
+    });
+    return () => {
+      cancelled = true;
+      ribbons?.destroy();
+    };
+  }, []);
+  return (
+    <canvas
+      ref={canvas}
+      className="pointer-events-none fixed inset-0 z-40 h-full w-full transition-opacity duration-500"
+      style={{ opacity: dim ? 0.15 : 1 }}
+      aria-hidden="true"
+    />
   );
 }

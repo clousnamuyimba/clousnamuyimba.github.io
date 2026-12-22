@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { SITE } from "../config.js";
 import { POSTS, readTime } from "../data/posts.js";
 
@@ -8,8 +9,33 @@ import { POSTS, readTime } from "../data/posts.js";
  * at full height on the right, fading into it — so the image still covers everything
  * without being stretched past its resolution.
  */
+const kampalaTime = () =>
+  new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Kampala", hour: "2-digit", minute: "2-digit" }).format(new Date());
+
 export default function Home({ go, openPost }) {
   const latest = POSTS[0];
+  const photo = useRef(null);
+  const text = useRef(null);
+  const [time, setTime] = useState(kampalaTime);
+
+  // Live Kampala clock
+  useEffect(() => {
+    const id = setInterval(() => setTime(kampalaTime()), 15000);
+    return () => clearInterval(id);
+  }, []);
+
+  // Depth parallax: the portrait and the text drift in opposite directions with the pointer
+  useEffect(() => {
+    if (!matchMedia("(pointer: fine)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    function onMove(e) {
+      const nx = e.clientX / innerWidth - 0.5;
+      const ny = e.clientY / innerHeight - 0.5;
+      if (photo.current) photo.current.style.transform = `translate3d(${(-nx * 22).toFixed(1)}px, ${(-ny * 14).toFixed(1)}px, 0) scale(1.05)`;
+      if (text.current) text.current.style.transform = `translate3d(${(nx * 10).toFixed(1)}px, ${(ny * 6).toFixed(1)}px, 0)`;
+    }
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => window.removeEventListener("pointermove", onMove);
+  }, []);
   return (
     <section className="fixed inset-0 overflow-hidden">
       <div className="absolute inset-0" aria-hidden="true">
@@ -20,6 +46,7 @@ export default function Home({ go, openPost }) {
           className="absolute inset-0 hidden h-full w-full scale-110 object-cover object-[50%_20%] opacity-45 blur-xl md:block"
         />
         {/* The portrait: full screen on phones, the right ~60% on wide screens */}
+        <div ref={photo} className="hero-parallax absolute inset-0 overflow-hidden" style={{ transform: "scale(1.05)" }}>
         <picture>
           <source srcSet="./portrait.webp" type="image/webp" />
           <img
@@ -29,6 +56,9 @@ export default function Home({ go, openPost }) {
             className="hero-photo absolute inset-0 h-full w-full object-cover object-[50%_8%] md:left-auto md:w-[64vw] md:object-[50%_12%]"
           />
         </picture>
+          <div className="hero-sweep md:left-[36vw]" />
+          <div className="hero-scan" />
+        </div>
         {/* Readability shading under the text */}
         <div className="absolute inset-0 bg-gradient-to-t from-[#050508] via-[#050508]/45 to-[#050508]/20 md:hidden" />
         <div className="absolute inset-0 hidden bg-gradient-to-r from-[#050508]/95 via-[#050508]/70 via-40% to-transparent to-70% md:block" />
@@ -38,11 +68,17 @@ export default function Home({ go, openPost }) {
 
       <div className="relative z-10 h-full overflow-y-auto [scrollbar-width:none]">
       <div className="flex min-h-full flex-col justify-end px-6 pt-20 pb-[max(env(safe-area-inset-bottom),28px)] sm:px-10 md:justify-center md:pb-10 md:pl-[7vw]">
-        <div className="max-w-xl">
-          <p className="text-[11px] font-medium tracking-[0.3em] text-white/60 uppercase">{SITE.author.location}</p>
+        <div ref={text} className="hero-parallax hero-stagger max-w-xl">
+          <p className="flex items-center gap-2 text-[11px] font-medium tracking-[0.3em] text-white/60 uppercase">
+            <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#34d399] opacity-70 motion-reduce:hidden" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#34d399]" />
+            </span>
+            {SITE.author.location} · <span className="tabular-nums">{time}</span> EAT
+          </p>
           <h1 className="mt-3 font-semibold tracking-tight text-white">
             <span className="block text-2xl leading-tight font-medium text-white/80 sm:text-4xl">Namuyimba</span>
-            <span className="block text-[4.25rem] leading-[0.95] sm:text-8xl md:text-[7rem] [@media(max-height:680px)]:text-[3.4rem]">Clous</span>
+            <span className="holo-text block text-[4.25rem] leading-[0.95] sm:text-8xl md:text-[7rem] [@media(max-height:680px)]:text-[3.4rem]">Clous</span>
           </h1>
           <p className="mt-4 text-xl leading-snug font-medium text-white sm:text-2xl [@media(max-height:680px)]:mt-2 [@media(max-height:680px)]:text-lg">{SITE.author.role}</p>
 
@@ -93,6 +129,7 @@ export default function Home({ go, openPost }) {
             <button
               type="button"
               onClick={() => go("contact")}
+              data-magnetic
               className="inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-[#050508] transition hover:brightness-110"
               style={{ background: "linear-gradient(120deg, #22d3ee, #a78bfa 55%, #34d399)" }}
             >
@@ -101,6 +138,7 @@ export default function Home({ go, openPost }) {
             <button
               type="button"
               onClick={() => go("blog")}
+              data-magnetic
               className="glass rounded-full px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10"
             >
               Explore the blog

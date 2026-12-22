@@ -25,7 +25,7 @@ export default function Contact() {
       </p>
 
       <div className="mt-6 flex flex-wrap gap-3">
-        <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#25d366] px-5 py-3 text-sm font-semibold text-[#052e16] hover:brightness-105">
+        <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" data-magnetic className="inline-flex items-center gap-2 rounded-full bg-[#25d366] px-5 py-3 text-sm font-semibold text-[#052e16] hover:brightness-105">
           WhatsApp {SITE.phoneDisplay}
         </a>
         <a href={`mailto:${SITE.email}`} className="glass inline-flex items-center rounded-full px-5 py-3 text-sm font-semibold break-all text-white hover:bg-white/10">
@@ -36,7 +36,7 @@ export default function Contact() {
       <h2 className="mt-12 text-2xl font-semibold text-white">How I can help</h2>
       <ul className="mt-4 grid gap-3 sm:grid-cols-2" aria-label="What I can help with">
         {SITE.author.services.map((sv) => (
-          <li key={sv.title} className="glass rounded-2xl p-5 first:sm:col-span-2 first:border-[#a78bfa]/40">
+          <li key={sv.title} data-reveal className="glass rounded-2xl p-5 first:sm:col-span-2 first:border-[#a78bfa]/40">
             <h3 className="font-semibold text-white">{sv.title}</h3>
             <p className="mt-1 text-sm leading-relaxed text-white/65">{sv.text}</p>
           </li>
@@ -45,7 +45,7 @@ export default function Contact() {
 
       <h2 className="mt-12 text-2xl font-semibold text-white">Send me a message</h2>
       <form
-        className="glass-card mt-4 rounded-3xl p-6 sm:p-8"
+        data-reveal className="glass-card mt-4 rounded-3xl p-6 sm:p-8"
         onSubmit={(e) => e.preventDefault()}
         aria-label="Write a WhatsApp message"
       >
