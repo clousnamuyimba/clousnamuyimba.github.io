@@ -18,8 +18,8 @@ export default function About({ go, openPost }) {
       <section className="grid items-center gap-8 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:gap-12">
         <div className="mx-auto w-full max-w-[340px] rounded-[26px] p-[2px]" style={{ background: "linear-gradient(135deg, #22d3ee, #a78bfa 50%, #34d399)" }}>
           <picture>
-            <source srcSet="./author.webp" type="image/webp" />
-            <img src="./author.jpg" alt={`Portrait of ${author.name}`} width="588" height="876" className="block aspect-[4/5] w-full rounded-[24px] object-cover object-top" />
+            <source srcSet="./portrait.webp" type="image/webp" />
+            <img src="./portrait.jpg" alt={`Portrait of ${author.name}`} width="681" height="979" className="block aspect-[4/5] w-full rounded-[24px] object-cover object-top" />
           </picture>
         </div>
         <div>
