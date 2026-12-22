@@ -77,7 +77,7 @@ export const SITE = {
   whatsapp: "https://wa.me/256704823013",
   phone: "+256704823013",
   phoneDisplay: "+256 704 823 013",
-  email: "clousnauyimba@gmail.com",
+  email: "clousnamuyimba@gmail.com",
   socials: {
     x: "",
     linkedin: "https://ug.linkedin.com/in/namuyimba-clous-099a8239a",
