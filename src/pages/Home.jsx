@@ -43,10 +43,23 @@ export default function Home({ go, openPost }) {
             <span className="block text-2xl leading-tight font-medium text-white/80 sm:text-4xl">Namuyimba</span>
             <span className="block text-[4.25rem] leading-[0.95] sm:text-8xl md:text-[7rem]">Clous</span>
           </h1>
-          <p className="mt-4 text-lg leading-snug text-white/85 sm:text-xl">{SITE.author.role}</p>
+          <p className="mt-4 text-xl leading-snug font-medium text-white sm:text-2xl">{SITE.author.role}</p>
+
+          {/* Where he teaches */}
+          <p className="mt-4 text-[11px] font-medium tracking-[0.22em] text-white/50 uppercase">Educator with</p>
+          <ul className="mt-2 flex flex-wrap gap-2" aria-label="Organisations">
+            {SITE.author.orgs.map((org) => (
+              <li
+                key={org}
+                className="rounded-full border border-[#5eead4]/35 bg-[#5eead4]/10 px-3 py-1.5 text-xs font-semibold text-[#99f6e4] backdrop-blur sm:text-[13px]"
+              >
+                {org}
+              </li>
+            ))}
+          </ul>
 
           {/* Short profile with a link to the full About page */}
-          <p className="mt-3 max-w-lg text-[0.95rem] leading-relaxed text-white/65 sm:text-base [@media(max-height:700px)]:line-clamp-2">
+          <p className="mt-3 max-w-lg text-[0.95rem] leading-relaxed text-white/65 sm:text-base [@media(max-height:760px)]:line-clamp-2">
             {SITE.author.summary}{" "}
           </p>
           <button
@@ -69,18 +82,18 @@ export default function Home({ go, openPost }) {
           <div className="mt-6 flex flex-wrap gap-3">
             <button
               type="button"
-              onClick={() => go("blog")}
+              onClick={() => go("contact")}
               className="inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-[#050508] transition hover:brightness-110"
               style={{ background: "linear-gradient(120deg, #22d3ee, #a78bfa 55%, #34d399)" }}
             >
-              Explore the blog <span aria-hidden="true">→</span>
+              Contact me <span aria-hidden="true">→</span>
             </button>
             <button
               type="button"
-              onClick={() => go("contact")}
+              onClick={() => go("blog")}
               className="glass rounded-full px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10"
             >
-              Contact me
+              Explore the blog
             </button>
           </div>
 

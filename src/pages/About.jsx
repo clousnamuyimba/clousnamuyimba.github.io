@@ -25,7 +25,15 @@ export default function About({ go, openPost }) {
         <div>
           <p className="text-[11px] font-medium tracking-[0.3em] text-white/50 uppercase">About me</p>
           <h1 className="mt-3 text-5xl font-semibold tracking-tight text-white sm:text-6xl">{author.name}</h1>
-          <p className="mt-3 text-lg text-white/80">{author.role}</p>
+          <p className="mt-3 text-xl font-medium text-white">{author.role}</p>
+          <p className="mt-4 text-[11px] font-medium tracking-[0.22em] text-white/50 uppercase">Educator with</p>
+          <ul className="mt-2 flex flex-wrap gap-2" aria-label="Organisations">
+            {author.orgs.map((org) => (
+              <li key={org} className="rounded-full border border-[#5eead4]/35 bg-[#5eead4]/10 px-3 py-1.5 text-[13px] font-semibold text-[#99f6e4]">
+                {org}
+              </li>
+            ))}
+          </ul>
           <ul className="mt-4 flex flex-wrap gap-2 text-sm text-white/70">
             <li className="glass rounded-full px-3 py-1.5">📍 {author.location}</li>
             <li className="glass rounded-full px-3 py-1.5">🎓 {author.education}</li>
@@ -49,7 +57,7 @@ export default function About({ go, openPost }) {
 
       {/* Roles */}
       <section className="mt-20" aria-labelledby="roles-title">
-        <h2 id="roles-title" className="text-2xl font-semibold text-white sm:text-3xl">Roles</h2>
+        <h2 id="roles-title" className="text-2xl font-semibold text-white sm:text-3xl">What I do</h2>
         <div className="mt-6 grid items-start gap-4 md:grid-cols-3">
           {author.roles.map((r) => (
             <article key={r.title + r.org} className="glass-card rounded-3xl p-6">

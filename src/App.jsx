@@ -19,7 +19,7 @@ const TITLES = {
   blog: `Blog — ${SITE.name}`,
   about: `About me — ${SITE.name}`,
   album: `Album — ${SITE.name}`,
-  contact: `Contact — ${SITE.name}`,
+  contact: `Contact ${SITE.author.name} — ${SITE.name}`,
 };
 
 /**

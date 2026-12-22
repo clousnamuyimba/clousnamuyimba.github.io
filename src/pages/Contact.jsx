@@ -18,13 +18,24 @@ export default function Contact() {
   return (
     <div className="mx-auto max-w-3xl px-5 sm:px-8">
       <p className="text-[11px] font-medium tracking-[0.3em] text-white/50 uppercase">Contact</p>
-      <h1 className="mt-3 text-5xl font-semibold tracking-tight text-white sm:text-6xl">Let’s talk</h1>
-      <p className="mt-4 max-w-[55ch] text-lg text-white/70">
-        Questions, collaborations, speaking or a project idea: send a message and I’ll reply on WhatsApp.
+      <h1 className="mt-3 text-5xl font-semibold tracking-tight text-white sm:text-6xl">Work with me</h1>
+      <p className="mt-4 max-w-[58ch] text-lg text-white/75">
+        I’m {SITE.author.name}, an educator, innovator and coach with {SITE.author.orgs.slice(0, -1).join(", ")} and the{" "}
+        {SITE.author.orgs.at(-1)}. Invite me to train or coach your teachers, speak at your event, or build an education project together.
       </p>
 
+      <ul className="mt-8 grid gap-3 sm:grid-cols-2" aria-label="What I can help with">
+        {SITE.author.services.map((sv) => (
+          <li key={sv.title} className="glass rounded-2xl p-5">
+            <h2 className="font-semibold text-white">{sv.title}</h2>
+            <p className="mt-1 text-sm leading-relaxed text-white/65">{sv.text}</p>
+          </li>
+        ))}
+      </ul>
+
+      <h2 className="mt-12 text-2xl font-semibold text-white">Send me a message</h2>
       <form
-        className="glass-card mt-10 rounded-3xl p-6 sm:p-8"
+        className="glass-card mt-4 rounded-3xl p-6 sm:p-8"
         onSubmit={(e) => e.preventDefault()}
         aria-label="Write a WhatsApp message"
       >
@@ -48,7 +59,7 @@ export default function Contact() {
               onChange={(e) => setMessage(e.target.value)}
               rows={5}
               className="resize-y rounded-xl border border-white/12 bg-white/5 px-4 py-3 text-[16px] leading-relaxed text-white placeholder:text-white/30 focus:border-white/30 focus:outline-none"
-              placeholder="What would you like to talk about?"
+              placeholder="e.g. We’d like a digital-tools training for 20 teachers at our school."
             />
           </label>
         </div>
