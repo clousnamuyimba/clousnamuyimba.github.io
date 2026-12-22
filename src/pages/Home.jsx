@@ -13,26 +13,26 @@ export default function Home({ go, openPost }) {
   return (
     <section className="fixed inset-0 overflow-hidden">
       <div className="absolute inset-0" aria-hidden="true">
-        {/* Wide screens: ambient blurred cover */}
+        {/* Wide screens: a soft, darkened copy of the portrait sits behind the text */}
         <img
-          src="./author.jpg"
+          src="./portrait.jpg"
           alt=""
-          className="absolute inset-0 hidden h-full w-full scale-110 object-cover object-[50%_25%] opacity-35 blur-2xl md:block"
+          className="absolute inset-0 hidden h-full w-full scale-110 object-cover object-[50%_20%] opacity-45 blur-xl md:block"
         />
-        {/* The portrait */}
+        {/* The portrait: full screen on phones, the right ~60% on wide screens */}
         <picture>
-          <source srcSet="./author.webp" type="image/webp" />
+          <source srcSet="./portrait.webp" type="image/webp" />
           <img
-            src="./author.jpg"
+            src="./portrait.jpg"
             alt=""
             fetchPriority="high"
-            className="hero-photo absolute inset-0 h-full w-full object-cover object-[46%_12%] md:inset-auto md:top-0 md:right-[5vw] md:h-full md:w-auto md:max-w-none md:object-contain"
+            className="hero-photo absolute inset-0 h-full w-full object-cover object-[50%_8%] md:left-auto md:w-[64vw] md:object-[50%_12%]"
           />
         </picture>
-        {/* Readability shading: darkens only the edges where text sits */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#050508] via-[#050508]/35 to-[#050508]/30 md:via-transparent md:to-transparent" />
-        <div className="absolute inset-0 hidden bg-gradient-to-r from-[#050508] via-[#050508]/75 to-transparent md:block md:to-60%" />
-        <div className="absolute inset-y-0 right-0 hidden w-[22vw] bg-gradient-to-l from-[#050508]/85 to-transparent md:block" />
+        {/* Readability shading under the text */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#050508] via-[#050508]/45 to-[#050508]/20 md:hidden" />
+        <div className="absolute inset-0 hidden bg-gradient-to-r from-[#050508]/95 via-[#050508]/70 via-40% to-transparent to-70% md:block" />
+        <div className="absolute inset-x-0 bottom-0 hidden h-40 bg-gradient-to-t from-[#050508]/80 to-transparent md:block" />
         <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#050508]/80 to-transparent" />
       </div>
 
