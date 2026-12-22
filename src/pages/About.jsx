@@ -1,8 +1,17 @@
 import { SITE } from "../config.js";
 import { POSTS } from "../data/posts.js";
 
+const LINK_LABEL = { linkedin: "LinkedIn", instagram: "Instagram", x: "X", github: "GitHub", youtube: "YouTube" };
+const handle = (url) =>
+  url
+    .replace(/^https?:\/\/([a-z]{2}\.)?(www\.)?/, "")
+    .replace(/\/$/, "")
+    .replace(/^instagram\.com\//, "@");
+
 export default function About({ go, openPost }) {
   const { author, about } = SITE;
+  const socials = Object.entries(SITE.socials).filter(([, url]) => url);
+
   return (
     <div className="mx-auto max-w-5xl px-5 sm:px-8">
       {/* Intro */}
@@ -16,9 +25,17 @@ export default function About({ go, openPost }) {
         <div>
           <p className="text-[11px] font-medium tracking-[0.3em] text-white/50 uppercase">About me</p>
           <h1 className="mt-3 text-5xl font-semibold tracking-tight text-white sm:text-6xl">{author.name}</h1>
-          <p className="mt-3 text-lg text-white/75">{author.role}</p>
-          <p className="mt-1 text-sm text-white/45">📍 {author.location}</p>
-          <p className="mt-6 max-w-[60ch] font-serif text-[1.15rem] leading-relaxed text-white/85">{author.bio}</p>
+          <p className="mt-3 text-lg text-white/80">{author.role}</p>
+          <ul className="mt-4 flex flex-wrap gap-2 text-sm text-white/70">
+            <li className="glass rounded-full px-3 py-1.5">📍 {author.location}</li>
+            <li className="glass rounded-full px-3 py-1.5">🎓 {author.education}</li>
+            <li className="glass rounded-full px-3 py-1.5">{author.scholarship}</li>
+          </ul>
+          <div className="mt-6 max-w-[62ch] space-y-4 font-serif text-[1.12rem] leading-relaxed text-white/85">
+            {author.bio.map((para) => (
+              <p key={para}>{para}</p>
+            ))}
+          </div>
           <div className="mt-7 flex flex-wrap gap-3">
             <button type="button" onClick={() => go("contact")} className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#050508] hover:bg-white/90">
               Get in touch
@@ -30,9 +47,43 @@ export default function About({ go, openPost }) {
         </div>
       </section>
 
-      {/* Focus areas */}
+      {/* Roles */}
+      <section className="mt-20" aria-labelledby="roles-title">
+        <h2 id="roles-title" className="text-2xl font-semibold text-white sm:text-3xl">Roles</h2>
+        <div className="mt-6 grid items-start gap-4 md:grid-cols-3">
+          {author.roles.map((r) => (
+            <article key={r.title + r.org} className="glass-card rounded-3xl p-6">
+              <h3 className="text-lg font-semibold text-white">{r.title}</h3>
+              <p className="mt-1 text-sm font-medium text-[#5eead4]">{r.org}</p>
+              {r.text && <p className="mt-3 text-[0.95rem] leading-relaxed text-white/70">{r.text}</p>}
+              {r.extra && <p className="mt-2 text-sm text-white/50">{r.extra}</p>}
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Education + media */}
+      <section className="mt-16 grid gap-4 md:grid-cols-2">
+        <div className="glass rounded-3xl p-6">
+          <h2 className="text-xs font-medium tracking-[0.2em] text-white/50 uppercase">Education</h2>
+          <p className="mt-3 text-xl font-semibold text-white">{author.education}</p>
+          <p className="mt-1 text-white/70">{author.scholarship}</p>
+        </div>
+        {author.media.map((m) => (
+          <div key={m.outlet + m.show} className="glass rounded-3xl p-6">
+            <h2 className="text-xs font-medium tracking-[0.2em] text-white/50 uppercase">In the media</h2>
+            <p className="mt-3 text-xl font-semibold text-white">
+              {m.outlet} <span className="text-[#5eead4]">{m.show}</span>
+            </p>
+            <p className="mt-1 text-sm text-white/50">{m.date}</p>
+            <p className="mt-3 text-white/75">{m.text}</p>
+          </div>
+        ))}
+      </section>
+
+      {/* Topics I write about */}
       <section className="mt-20" aria-labelledby="focus-title">
-        <h2 id="focus-title" className="text-2xl font-semibold text-white sm:text-3xl">What I work on</h2>
+        <h2 id="focus-title" className="text-2xl font-semibold text-white sm:text-3xl">What I write about</h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           {about.focus.map((f) => {
             const i = POSTS.findIndex((p) => p.slug === f.post);
@@ -43,7 +94,7 @@ export default function About({ go, openPost }) {
                 <h3 className="mt-4 text-lg font-semibold text-white">{f.title}</h3>
                 <p className="mt-2 text-[0.95rem] leading-relaxed text-white/65">{f.text}</p>
                 {post && (
-                  <button type="button" onClick={() => openPost(i)} className="mt-4 text-sm font-medium hover:underline" style={{ color: post.accentHex }}>
+                  <button type="button" onClick={() => openPost(i)} className="mt-4 text-left text-sm font-medium hover:underline" style={{ color: post.accentHex }}>
                     Read: {post.title} →
                   </button>
                 )}
@@ -53,21 +104,25 @@ export default function About({ go, openPost }) {
         </div>
       </section>
 
-      {/* Principles */}
-      <section className="mt-20" aria-labelledby="how-title">
-        <h2 id="how-title" className="text-2xl font-semibold text-white sm:text-3xl">How I work</h2>
-        <ol className="mt-6 grid gap-4 md:grid-cols-3">
-          {about.principles.map((p, n) => (
-            <li key={p.title} className="glass rounded-3xl p-6">
-              <span className="text-sm font-semibold text-white/40">{n + 1}</span>
-              <h3 className="mt-2 text-lg font-semibold text-white">{p.title}</h3>
-              <p className="mt-2 text-[0.95rem] leading-relaxed text-white/65">{p.text}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <p className="mt-12 text-xs text-white/35">Sample text: edit src/config.js to tell your own story.</p>
+      {/* Links */}
+      {socials.length > 0 && (
+        <section className="mt-20" aria-labelledby="links-title">
+          <h2 id="links-title" className="text-2xl font-semibold text-white sm:text-3xl">Find me online</h2>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            {socials.map(([name, url]) => (
+              <a key={name} href={url} target="_blank" rel="me noopener noreferrer" className="glass group flex items-center justify-between gap-4 rounded-2xl p-5 transition hover:bg-white/10">
+                <span className="min-w-0">
+                  <span className="block text-xs tracking-[0.2em] text-white/45 uppercase">{LINK_LABEL[name] || name}</span>
+                  <span className="mt-1 block truncate text-white">{handle(url)}</span>
+                </span>
+                <span aria-hidden="true" className="text-white/50 transition group-hover:translate-x-1 group-hover:text-white">
+                  ↗
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

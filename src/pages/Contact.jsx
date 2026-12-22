@@ -11,7 +11,7 @@ const WA_ICON =
 export default function Contact() {
   const [name, setName] = useState("");
   const [message, setMessage] = useState("");
-  const text = [name && `Hi ${SITE.author.name}, I'm ${name}.`, message].filter(Boolean).join(" ");
+  const text = [name && `Hi ${SITE.author.shortName}, I'm ${name}.`, message].filter(Boolean).join(" ");
   const href = text ? `${SITE.whatsapp}?text=${encodeURIComponent(text)}` : SITE.whatsapp;
   const socials = Object.entries(SITE.socials).filter(([, url]) => url);
 

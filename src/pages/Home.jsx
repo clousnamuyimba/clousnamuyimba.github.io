@@ -39,13 +39,34 @@ export default function Home({ go, openPost }) {
       <div className="relative z-10 flex h-full flex-col justify-end px-6 pb-[max(env(safe-area-inset-bottom),28px)] sm:px-10 md:justify-center md:pb-0 md:pl-[7vw]">
         <div className="max-w-xl">
           <p className="text-[11px] font-medium tracking-[0.3em] text-white/60 uppercase">{SITE.author.location}</p>
-          <h1 className="mt-3 text-[4.25rem] leading-[0.95] font-semibold tracking-tight text-white sm:text-8xl md:text-[7.5rem]">
-            {SITE.author.name}
+          <h1 className="mt-3 font-semibold tracking-tight text-white">
+            <span className="block text-2xl leading-tight font-medium text-white/80 sm:text-4xl">Namuyimba</span>
+            <span className="block text-[4.25rem] leading-[0.95] sm:text-8xl md:text-[7rem]">Clous</span>
           </h1>
-          <p className="mt-4 max-w-md text-lg leading-snug text-white/80 sm:text-xl">{SITE.author.role}</p>
-          <p className="mt-2 max-w-md text-sm leading-relaxed text-white/55 sm:text-base">{SITE.tagline}</p>
+          <p className="mt-4 text-lg leading-snug text-white/85 sm:text-xl">{SITE.author.role}</p>
 
-          <div className="mt-7 flex flex-wrap gap-3">
+          {/* Short profile with a link to the full About page */}
+          <p className="mt-3 max-w-lg text-[0.95rem] leading-relaxed text-white/65 sm:text-base [@media(max-height:700px)]:line-clamp-2">
+            {SITE.author.summary}{" "}
+          </p>
+          <button
+            type="button"
+            onClick={() => go("about")}
+            className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-[#5eead4] underline-offset-4 hover:underline"
+          >
+            Read more about me <span aria-hidden="true">→</span>
+          </button>
+
+          {SITE.author.media?.[0] && (
+            <p className="mt-4 inline-flex max-w-full items-center gap-2 rounded-full border border-white/12 bg-black/30 px-3 py-1.5 text-xs text-white/70 backdrop-blur [@media(max-height:760px)]:hidden">
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#f43f5e]" aria-hidden="true" />
+              <span className="truncate">
+                As featured on {SITE.author.media[0].outlet} {SITE.author.media[0].show}
+              </span>
+            </p>
+          )}
+
+          <div className="mt-6 flex flex-wrap gap-3">
             <button
               type="button"
               onClick={() => go("blog")}
@@ -56,17 +77,17 @@ export default function Home({ go, openPost }) {
             </button>
             <button
               type="button"
-              onClick={() => go("about")}
+              onClick={() => go("contact")}
               className="glass rounded-full px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10"
             >
-              About me
+              Contact me
             </button>
           </div>
 
           <button
             type="button"
             onClick={() => openPost(0)}
-            className="glass group mt-8 flex w-full max-w-md items-center gap-4 rounded-2xl p-3 pr-4 text-left transition hover:-translate-y-0.5"
+            className="glass group mt-6 flex w-full max-w-md [@media(max-height:820px)]:hidden items-center gap-4 rounded-2xl p-3 pr-4 text-left transition hover:-translate-y-0.5"
           >
             <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl text-[10px] font-semibold tracking-widest text-[#050508] uppercase" style={{ background: latest.accentHex }}>
               New

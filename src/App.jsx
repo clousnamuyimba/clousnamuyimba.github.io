@@ -15,7 +15,7 @@ import { detectTier, saveTier } from "./lib/perf.js";
 const initialTier = detectTier();
 const ROUTES = ["home", "blog", "about", "album", "contact"];
 const TITLES = {
-  home: `${SITE.name} — ${SITE.author.role}`,
+  home: `${SITE.author.name} — ${SITE.author.role} | ${SITE.name}`,
   blog: `Blog — ${SITE.name}`,
   about: `About me — ${SITE.name}`,
   album: `Album — ${SITE.name}`,
@@ -58,7 +58,7 @@ export default function App() {
   useEffect(() => {
     engineRef.current?.pulse(0.9);
   }, [route]);
-  const dimLevel = reader ? 1 : route === "home" ? 0.75 : route === "blog" ? 0 : 0.5;
+  const dimLevel = reader ? 1 : route === "home" ? 0.75 : route === "blog" ? 0 : 0.9;
   useEffect(() => {
     document.title = reader ? `${POSTS[reader.index].title} — ${SITE.name}` : TITLES[route];
   }, [reader, route]);
@@ -158,11 +158,15 @@ export default function App() {
         )}
 
         {scrollPage && (
+          <>
+          {/* Fade under the menu so scrolled text never collides with it */}
+          <div className="pointer-events-none fixed inset-x-0 top-0 z-30 h-28 bg-gradient-to-b from-[#050508] from-55% to-transparent sm:h-32" aria-hidden="true" />
           <main key={route} className="page-in reader-scroll fixed inset-0 overflow-y-auto pt-28 pb-24 sm:pt-32">
             {route === "about" && <About go={go} openPost={openPost} />}
             {route === "album" && <Album />}
             {route === "contact" && <Contact />}
           </main>
+          </>
         )}
       </div>
 
