@@ -16,14 +16,22 @@ export const SITE = {
     scholarship: "Mastercard Foundation Scholar",
     // Short version for the home page
     summary:
-      "As an innovator and coach, I help teachers bring digital tools into their classrooms through training, mentoring and weekly sessions. Mastercard Foundation Scholar, Makerere University.",
+      "As an innovator and coach, I help teachers bring digital tools into their classrooms. Today I also help companies, institutions and businesses across Uganda and beyond put technology and AI to work in their workflows.",
+    // Highlighted on the home page
+    now: "Now helping organisations across Uganda and beyond adopt technology and AI",
     // Longer version for the About page
     bio: [
       "I'm Namuyimba Clous, an educator, innovator and coach based in Kampala, Uganda, and a Mastercard Foundation Scholar from Makerere University.",
       "I work as an educator with Sharebility Uganda, Edify Uganda and the EduTech Teachers Network. I mentor and coach teachers, and every week I lead teacher-sensitization sessions on using digital tools in the classroom.",
+      "Today I also help companies, institutions and businesses across Uganda and beyond bring technology and AI into their workflows, so their teams can work faster and serve people better.",
       "Beyond the classroom, I'm a manager at Lerick's Group of Companies in Kampala and connected to Clous Foundation International.",
     ],
     roles: [
+      {
+        title: "Technology & AI Implementation",
+        org: "Companies, institutions and businesses in Uganda and beyond",
+        text: "Helping organisations bring technology and AI into their everyday workflows.",
+      },
       {
         title: "Educator",
         org: "Sharebility Uganda · Edify Uganda · EduTech Teachers Network",
@@ -50,6 +58,7 @@ export const SITE = {
     ],
     // What people can contact me about (Contact page)
     services: [
+      { title: "Technology & AI for organisations", text: "Helping companies, institutions and businesses in Uganda and beyond bring technology and AI into their workflows." },
       { title: "Teacher training", text: "Sessions on using digital tools in teaching, for schools and teacher groups." },
       { title: "Coaching & mentoring", text: "One-to-one or group coaching for teachers and education leaders." },
       { title: "Speaking", text: "Talks and panels on EdTech, blended learning and education in Uganda." },
@@ -64,11 +73,11 @@ export const SITE = {
       },
     ],
   },
-  // WhatsApp needs a phone number in international format without "+" or spaces,
-  // e.g. https://wa.me/2567XXXXXXXX — a name alone will not open a chat.
-  whatsapp: "https://wa.me/clousnamuyimba",
-  // Shown on the Contact page if filled in
-  email: "",
+  // WhatsApp link: international number without "+" or spaces
+  whatsapp: "https://wa.me/256704823013",
+  phone: "+256704823013",
+  phoneDisplay: "+256 704 823 013",
+  email: "clousnauyimba@gmail.com",
   socials: {
     x: "",
     linkedin: "https://ug.linkedin.com/in/namuyimba-clous-099a8239a",

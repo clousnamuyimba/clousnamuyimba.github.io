@@ -36,18 +36,19 @@ export default function Home({ go, openPost }) {
         <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#050508]/80 to-transparent" />
       </div>
 
-      <div className="relative z-10 flex h-full flex-col justify-end px-6 pb-[max(env(safe-area-inset-bottom),28px)] sm:px-10 md:justify-center md:pb-0 md:pl-[7vw]">
+      <div className="relative z-10 h-full overflow-y-auto [scrollbar-width:none]">
+      <div className="flex min-h-full flex-col justify-end px-6 pt-20 pb-[max(env(safe-area-inset-bottom),28px)] sm:px-10 md:justify-center md:pb-10 md:pl-[7vw]">
         <div className="max-w-xl">
           <p className="text-[11px] font-medium tracking-[0.3em] text-white/60 uppercase">{SITE.author.location}</p>
           <h1 className="mt-3 font-semibold tracking-tight text-white">
             <span className="block text-2xl leading-tight font-medium text-white/80 sm:text-4xl">Namuyimba</span>
-            <span className="block text-[4.25rem] leading-[0.95] sm:text-8xl md:text-[7rem]">Clous</span>
+            <span className="block text-[4.25rem] leading-[0.95] sm:text-8xl md:text-[7rem] [@media(max-height:680px)]:text-[3.4rem]">Clous</span>
           </h1>
-          <p className="mt-4 text-xl leading-snug font-medium text-white sm:text-2xl">{SITE.author.role}</p>
+          <p className="mt-4 text-xl leading-snug font-medium text-white sm:text-2xl [@media(max-height:680px)]:mt-2 [@media(max-height:680px)]:text-lg">{SITE.author.role}</p>
 
           {/* Where he teaches */}
-          <p className="mt-4 text-[11px] font-medium tracking-[0.22em] text-white/50 uppercase">Educator with</p>
-          <ul className="mt-2 flex flex-wrap gap-2" aria-label="Organisations">
+          <p className="mt-4 text-[11px] font-medium tracking-[0.22em] text-white/50 uppercase [@media(max-height:680px)]:hidden">Educator with</p>
+          <ul className="mt-2 flex flex-wrap gap-2 [@media(max-height:680px)]:mt-3" aria-label="Organisations">
             {SITE.author.orgs.map((org) => (
               <li
                 key={org}
@@ -58,8 +59,17 @@ export default function Home({ go, openPost }) {
             ))}
           </ul>
 
+          {/* What he's doing now */}
+          <p className="mt-4 flex max-w-lg items-start gap-2.5 rounded-2xl border border-[#a78bfa]/35 bg-[#a78bfa]/12 px-3.5 py-2.5 text-[13px] leading-snug font-medium text-[#e9e3ff] backdrop-blur sm:text-sm">
+            <span className="relative mt-1.5 flex h-2 w-2 shrink-0" aria-hidden="true">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#a78bfa] opacity-60 motion-reduce:hidden" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#c4b5fd]" />
+            </span>
+            {SITE.author.now}
+          </p>
+
           {/* Short profile with a link to the full About page */}
-          <p className="mt-3 max-w-lg text-[0.95rem] leading-relaxed text-white/65 sm:text-base [@media(max-height:760px)]:line-clamp-2">
+          <p className="mt-3 max-w-lg text-[0.95rem] leading-relaxed text-white/65 sm:text-base [@media(max-height:900px)]:line-clamp-3 [@media(max-height:680px)]:hidden">
             {SITE.author.summary}{" "}
           </p>
           <button
@@ -71,7 +81,7 @@ export default function Home({ go, openPost }) {
           </button>
 
           {SITE.author.media?.[0] && (
-            <p className="mt-4 inline-flex max-w-full items-center gap-2 rounded-full border border-white/12 bg-black/30 px-3 py-1.5 text-xs text-white/70 backdrop-blur [@media(max-height:760px)]:hidden">
+            <p className="mt-4 inline-flex max-w-full items-center gap-2 rounded-full border border-white/12 bg-black/30 px-3 py-1.5 text-xs text-white/70 backdrop-blur [@media(max-height:900px)]:hidden">
               <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#f43f5e]" aria-hidden="true" />
               <span className="truncate">
                 As featured on {SITE.author.media[0].outlet} {SITE.author.media[0].show}
@@ -100,7 +110,7 @@ export default function Home({ go, openPost }) {
           <button
             type="button"
             onClick={() => openPost(0)}
-            className="glass group mt-6 flex w-full max-w-md [@media(max-height:820px)]:hidden items-center gap-4 rounded-2xl p-3 pr-4 text-left transition hover:-translate-y-0.5"
+            className="glass group mt-6 flex w-full max-w-md [@media(max-height:940px)]:hidden items-center gap-4 rounded-2xl p-3 pr-4 text-left transition hover:-translate-y-0.5"
           >
             <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl text-[10px] font-semibold tracking-widest text-[#050508] uppercase" style={{ background: latest.accentHex }}>
               New
@@ -116,6 +126,7 @@ export default function Home({ go, openPost }) {
             </span>
           </button>
         </div>
+      </div>
       </div>
     </section>
   );
